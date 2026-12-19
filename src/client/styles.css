@@ -1,0 +1,509 @@
+/* Snow Terminal right-sidebar page. Colors and typography follow DSH tokens. */
+
+.snow-term-root {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  padding-top: 8px;
+  box-sizing: border-box;
+  overflow: hidden;
+  color: var(--dsw-alias-label-primary);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  background: var(--dsw-alias-bg-base);
+}
+
+/* Mobile: the visual-viewport fitter caps the root above the on-screen
+   keyboard. It stays in normal flex flow (no fixed positioning), so the DSH
+   tab strip remains in charge and the keyboard never covers the key bar. */
+.snow-term-root[data-snow-viewport-fit='true'] {
+  flex: 0 0 auto;
+  height: var(--snow-mobile-height);
+  max-height: 100%;
+}
+
+.snow-term-screen {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: 8px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--dsw-alias-bg-base);
+  isolation: isolate;
+}
+
+.snow-term-host {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  color: var(--dsw-alias-label-primary);
+  background: var(--dsw-alias-bg-base);
+}
+
+.snow-term-host .xterm {
+  width: 100%;
+  height: 100%;
+  touch-action: manipulation;
+}
+
+.snow-term-host .xterm-viewport {
+  background-color: transparent !important;
+  scrollbar-width: thin;
+  scrollbar-color: var(--dsw-alias-border-l2) transparent;
+  overscroll-behavior: contain;
+}
+
+/* Keep iOS Safari from auto-zooming when xterm focuses its hidden textarea;
+   the textarea is 0x0 and off-screen, so 16px only affects zoom heuristics. */
+.snow-term-host .xterm-helper-textarea {
+  font-size: 16px !important;
+}
+
+.snow-term-host .xterm-viewport::-webkit-scrollbar {
+  width: 9px;
+}
+
+.snow-term-host .xterm-viewport::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.snow-term-host .xterm-viewport::-webkit-scrollbar-thumb {
+  background: var(--dsw-alias-border-l2);
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background-clip: content-box;
+}
+
+.snow-term-host .xterm-screen {
+  outline: none;
+}
+
+.snow-term-notice,
+.snow-term-banner {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 12px;
+  box-sizing: border-box;
+  background: var(--dsw-alias-interactive-bg-hover, var(--dsw-alias-bg-layer-2));
+  border-bottom: 0.5px solid var(--dsw-alias-border-l1);
+  font-size: 12px;
+}
+
+.snow-term-notice {
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.snow-term-notice-text,
+.snow-term-banner-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.snow-term-banner {
+  align-items: center;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.snow-term-notice-close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.snow-term-notice-close:hover {
+  background: var(--dsw-alias-interactive-bg-active, var(--dsw-alias-bg-base));
+}
+
+.snow-term-notice-close:focus-visible,
+.snow-term-action:focus-visible {
+  outline: 2px solid var(--dsw-alias-brand-primary);
+  outline-offset: 1px;
+}
+
+.snow-term-action {
+  flex: none;
+  padding: 4px 11px;
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.4;
+  background: var(--dsw-alias-bg-layer-1);
+  border: 0.5px solid var(--dsw-alias-border-l2);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.snow-term-action:hover:not(:disabled) {
+  background: var(--dsw-alias-interactive-bg-hover, var(--dsw-alias-bg-layer-2));
+}
+
+.snow-term-action:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.snow-term-truncated {
+  flex: none;
+  padding: 4px 12px;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 11px;
+  background: var(--dsw-alias-interactive-bg-hover, var(--dsw-alias-bg-layer-1));
+  border-bottom: 0.5px solid var(--dsw-alias-border-l1);
+}
+
+.snow-term-overlay {
+  position: absolute;
+  z-index: 2;
+  bottom: 14px;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 32px);
+  padding: 6px 12px;
+  box-sizing: border-box;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+  background: var(--dsw-alias-bg-layer-2);
+  border: 0.5px solid var(--dsw-alias-border-l2);
+  border-radius: 999px;
+  box-shadow: var(--dsw-elevation-prominent);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.snow-term-spinner {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  box-sizing: border-box;
+  border: 1.5px solid var(--dsw-alias-border-l2);
+  border-top-color: var(--dsw-alias-brand-primary);
+  border-radius: 50%;
+  animation: snow-term-spin 0.9s linear infinite;
+}
+
+.snow-term-empty {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  box-sizing: border-box;
+  overflow: auto;
+  text-align: center;
+  background: var(--dsw-alias-bg-base);
+}
+
+.snow-term-empty-title {
+  max-width: 34ch;
+  margin: 0;
+  color: var(--dsw-alias-label-primary);
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.snow-term-empty-hint {
+  max-width: 38ch;
+  margin: 0 0 4px;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Tab-strip title slot: icon + ellipsizing name, plus inline rename input. */
+.snow-term-title {
+  min-width: 0;
+  /* Reserve the active tab's absolute close-button/mask zone so a default
+     title such as "Terminal 1" is not faded under the ×. */
+  padding-right: 18px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.snow-term-title-input {
+  width: 120px;
+  min-width: 48px;
+  max-width: 100%;
+  padding: 0 4px;
+  color: inherit;
+  font: inherit;
+  background: var(--dsw-alias-bg-l1);
+  border: 0.5px solid var(--dsw-alias-border-l3);
+  border-radius: var(--dsw-radius-sm);
+  outline: none;
+}
+
+/* -------------------------------------------------------------------------
+   Mobile touch key bar and paste fallback sheet
+   ------------------------------------------------------------------------- */
+
+.snow-term-keybar-wrap {
+  position: relative;
+  flex: none;
+  min-width: 0;
+}
+
+.snow-term-keybar {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0px));
+  box-sizing: border-box;
+  background: var(--dsw-alias-bg-layer-1);
+  border-top: 0.5px solid var(--dsw-alias-border-l1);
+}
+
+/* The keyboard covers the home indicator, so don't leave a safe-area gap
+   between the keys and the keyboard. */
+.snow-term-root[data-snow-keyboard='open'] .snow-term-keybar {
+  padding-bottom: 4px;
+}
+
+.snow-term-keybar-keys {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 1px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+}
+
+.snow-term-keybar-keys::-webkit-scrollbar {
+  display: none;
+}
+
+.snow-term-keybar-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 3px;
+  padding-left: 4px;
+  border-left: 0.5px solid var(--dsw-alias-border-l1);
+}
+
+.snow-term-key {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 44px;
+  padding: 0 8px;
+  box-sizing: border-box;
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  background: var(--dsw-alias-bg-base);
+  border: 0.5px solid var(--dsw-alias-border-l2);
+  border-radius: var(--dsw-radius-md, 8px);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.snow-term-key:active:not([aria-disabled='true']) {
+  background: var(--dsw-alias-interactive-bg-active, var(--dsw-alias-bg-layer-2));
+}
+
+@media (hover: hover) {
+  .snow-term-key:hover:not([aria-disabled='true']) {
+    background: var(--dsw-alias-interactive-bg-hover, var(--dsw-alias-bg-layer-2));
+  }
+}
+
+.snow-term-key:focus-visible {
+  outline: 2px solid var(--dsw-alias-brand-primary);
+  outline-offset: 1px;
+}
+
+.snow-term-key[aria-disabled='true'] {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.snow-term-key-action {
+  min-width: 44px;
+  padding: 0 6px;
+  font-size: 12px;
+}
+
+/* Sticky Ctrl/Alt: armed for the next key; locked until tapped again. */
+.snow-term-key-modifier.is-armed {
+  color: var(--dsw-alias-state-business-primary, var(--dsw-alias-brand-primary));
+  background: var(--dsw-alias-interactive-bg-active, var(--dsw-alias-bg-layer-2));
+  border-color: var(--dsw-alias-state-business-primary, var(--dsw-alias-brand-primary));
+}
+
+.snow-term-key-modifier.is-locked {
+  color: var(--dsw-alias-label-primary-foreground, #fff);
+  background: var(--dsw-alias-state-business-primary, var(--dsw-alias-brand-primary));
+  border-color: var(--dsw-alias-state-business-primary, var(--dsw-alias-brand-primary));
+}
+
+.snow-term-keybar-toast {
+  position: absolute;
+  right: 8px;
+  bottom: calc(100% + 6px);
+  z-index: 4;
+  max-width: calc(100% - 16px);
+  padding: 5px 10px;
+  box-sizing: border-box;
+  overflow: hidden;
+  color: var(--dsw-alias-label-primary);
+  font-size: 12px;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: var(--dsw-alias-bg-layer-2);
+  border: 0.5px solid var(--dsw-alias-border-l2);
+  border-radius: 999px;
+  box-shadow: var(--dsw-elevation-soft, 0 2px 8px rgb(0 0 0 / 18%));
+  pointer-events: none;
+  animation: snow-term-toast-in 120ms ease-out;
+}
+
+.snow-term-paste-mask {
+  position: absolute;
+  z-index: 12;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px;
+  box-sizing: border-box;
+  background: var(--dsw-alias-bg-mask-1, rgb(0 0 0 / 32%));
+}
+
+.snow-term-paste {
+  width: 100%;
+  max-width: 420px;
+  max-height: 100%;
+  padding: 14px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  color: var(--dsw-alias-label-primary);
+  font-size: 13px;
+  background: var(--dsw-alias-bg-layer-2, var(--dsw-alias-bg-base));
+  border: 0.5px solid var(--dsw-alias-border-l2);
+  border-radius: var(--dsw-radius-lg, 12px);
+  box-shadow: var(--dsw-elevation-prominent, 0 10px 30px rgb(0 0 0 / 30%));
+}
+
+.snow-term-paste-title {
+  margin: 0 0 4px;
+  color: var(--dsw-alias-label-primary);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.snow-term-paste-hint {
+  margin: 0 0 8px;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.snow-term-paste-input {
+  display: block;
+  width: 100%;
+  min-height: 84px;
+  padding: 8px;
+  box-sizing: border-box;
+  resize: none;
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.45;
+  background: var(--dsw-alias-bg-base);
+  border: 0.5px solid var(--dsw-alias-border-l2);
+  border-radius: var(--dsw-radius-sm);
+}
+
+.snow-term-paste-input:focus {
+  border-color: var(--dsw-alias-brand-primary);
+  outline: none;
+}
+
+.snow-term-paste-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.snow-term-action-primary {
+  color: var(--dsw-alias-label-primary-foreground, #fff);
+  background: var(--dsw-alias-button-primary-fill, var(--dsw-alias-brand-primary));
+  border-color: transparent;
+}
+
+.snow-term-action-primary:hover:not(:disabled):not([aria-disabled='true']) {
+  background: var(--dsw-alias-button-primary-hover, var(--dsw-alias-brand-primary));
+}
+
+.snow-term-action[aria-disabled='true'] {
+  cursor: default;
+  opacity: 0.45;
+}
+
+@keyframes snow-term-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes snow-term-toast-in {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow-term-spinner {
+    animation: none;
+  }
+
+  .snow-term-keybar-toast {
+    animation: none;
+  }
+}

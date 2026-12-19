@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Terminal",
+    "description": "Persistent right-sidebar terminal with a real PTY, tabs, history replay and multi-client attach, plus a mobile key bar and keyboard avoidance."
+  }
+}

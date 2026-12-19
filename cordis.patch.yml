@@ -1,0 +1,4 @@
+# dsh-snow-terminal: one Host hub + one bottom-panel client bundle.
+- insert:
+    - id: snow-terminal
+      name: dsh-snow-terminal
